@@ -15,7 +15,7 @@ ROLES = {
     "replan": "Revise a strategy after a contradiction while preserving verified work.",
     "review": "Check a candidate result independently against the original request.",
 }
-SKILLS = ("plan-execute-replan", "working-memory")
+SKILLS = ("plan-execute-replan", "working-memory", "adapt-from-references")
 
 
 def read_asset(relative):
@@ -46,8 +46,9 @@ def lookup_tools(bindings):
 
 
 def assets(lookups=()):
-    result = {}
     extra = lookup_tools(lookups)
+    interactive = Path("prompts", "adapt.prompt.md")
+    result = {interactive: read_asset(interactive)}
     for role, description in ROLES.items():
         body = read_asset(Path("prompts", f"{role}.md"))
         result[Path("prompts", f"{role}.prompt.md")] = body

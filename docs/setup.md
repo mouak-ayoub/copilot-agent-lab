@@ -4,6 +4,8 @@
 
 The prompts are complete instructions. Copy the full text of the relevant file. Follow it with the original request in a clearly marked section. Use a tool-enabled environment only for work it is permitted to perform. A prompt alone cannot enforce permissions.
 
+For adapting a reference in one conversation, start with the [interactive guide](interactive.md). For separate chats, use the following roles.
+
 | Chat | Paste | Attach privately |
 | --- | --- | --- |
 | 1 | [Plan](../prompts/plan.md) | Original request and the minimum context needed to plan |
@@ -18,6 +20,8 @@ Reuse a chat while its context is still accurate. Start a fresh one for a delibe
 ## Skill-capable tools
 
 Copy [plan-execute-replan](../skills/plan-execute-replan) intact into an approved skill directory. Keep its `SKILL.md` name. Request a specific phase or an end-to-end run. Add [working-memory](../skills/working-memory) when the work spans sessions or several steps depend on earlier evidence. Verify which instructions the tool actually loaded. Avoid pasting the same content twice.
+
+When adapting an existing implementation, add [adapt-from-references](../skills/adapt-from-references) alongside the other skills. Keep each folder intact and preserve any existing skills. This workflow pauses for clarification and plan approval before implementation.
 
 ## Use an existing skill
 
@@ -45,8 +49,8 @@ python export.py ../kit --apply
 The exporter produces three portable folders.
 
 - `agents/` contains four `.agent.md` profiles for tools supporting Markdown profiles with YAML metadata.
-- `prompts/` contains the same four prompt bodies as plain `.prompt.md` files.
-- `skills/` contains the two self-contained skills.
+- `prompts/` contains the four role prompts plus `adapt.prompt.md` for one interactive conversation.
+- `skills/` contains the three self-contained skills.
 
 Copy only the desired folders into the locations your tool supports. Check effective permissions before starting. The profiles request reading and searching for planning, replanning and review. Execution also requests editing and local commands. Tool names and enforcement vary. Keep approvals enabled and remove unnecessary permissions.
 

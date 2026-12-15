@@ -16,8 +16,21 @@ class KitTests(unittest.TestCase):
         roles = ("plan", "execute", "replan", "review")
         expected = {f"agents/{role}.agent.md" for role in roles}
         expected.update(f"prompts/{role}.prompt.md" for role in roles)
-        expected.update({"skills/plan-execute-replan/SKILL.md", "skills/working-memory/SKILL.md"})
+        expected.update({
+            "prompts/adapt.prompt.md",
+            "skills/plan-execute-replan/SKILL.md",
+            "skills/working-memory/SKILL.md",
+            "skills/adapt-from-references/SKILL.md",
+        })
         self.assertEqual(names, expected)
+
+    def test_interactive_prompt_and_skill_export_without_private_brief(self):
+        files = export.assets(["plan=catalog/describe"])
+        for path in (Path("prompts/adapt.prompt.md"), Path("skills/adapt-from-references/SKILL.md")):
+            self.assertEqual(files[path], (export.ROOT / path).read_text(encoding="utf-8"))
+            self.assertNotIn("catalog/describe", files[path])
+        self.assertFalse(any(path.parts[0] == "templates" for path in files))
+        self.assertLessEqual(len(files[Path("prompts/adapt.prompt.md")].split()), 320)
 
     def test_profiles_match_canonical_prompts(self):
         files = export.assets()

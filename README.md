@@ -4,7 +4,15 @@ A small set of prompts and skills for **small language models** working on multi
 
 The planner identifies what could make a strategy fail. The executor checks it and works toward observable results. The replanner changes course when evidence invalidates the plan.
 
-## Start with two chats
+## Start here when adapting an existing implementation
+
+1. Open a private chat. Paste [the interactive prompt](prompts/adapt.prompt.md) and append your request. Use the [blank task brief](templates/task.md) if helpful.
+2. The agent investigates read-only, summarizes the evidence and asks you questions. Resolve open decisions and approve the proposed scope.
+3. Review the plan before allowing edits. After approval, the agent implements and verifies in stages. If new evidence would change a confirmed decision, it asks you again.
+
+The prompt works on its own. See the [interactive guide](docs/interactive.md) to use the [adaptation skill](skills/adapt-from-references/SKILL.md) with separate roles.
+
+## Plan and execute in separate chats
 
 1. **Plan.** Paste [the planner prompt](prompts/plan.md) and your original request into a private chat. Add only relevant, permitted context. Keep the short plan.
 2. **Execute.** In a fresh chat paste [the executor prompt](prompts/execute.md), your original request and the plan. Let the executor verify one outcome at a time.
