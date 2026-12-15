@@ -10,7 +10,7 @@ The planner identifies what could make a strategy fail. The executor checks it a
 2. The agent investigates read-only, summarizes the evidence and asks you questions. Resolve open decisions and approve the proposed scope.
 3. Review the plan before allowing edits. After approval, the agent implements and verifies in stages. If new evidence would change a confirmed decision, it asks you again.
 
-The prompt works on its own. See the [interactive guide](docs/interactive.md) to use the [adaptation skill](skills/adapt-from-references/SKILL.md) with separate roles.
+The prompt works on its own. To reuse the workflow across projects, [create a personal skill](docs/personal-skills.md). For separate roles, see the [interactive guide](docs/interactive.md).
 
 ## Plan and execute in separate chats
 

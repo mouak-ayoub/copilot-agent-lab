@@ -19,6 +19,8 @@ Reuse a chat while its context is still accurate. Start a fresh one for a delibe
 
 ## Skill-capable tools
 
+If your app offers a **Create skill** form, follow the [personal setup guide](personal-skills.md) to install and test one skill without changing a project. Use the folder instructions below if your tool loads skills from files.
+
 Copy [plan-execute-replan](../skills/plan-execute-replan) intact into an approved skill directory. Keep its `SKILL.md` name. Request a specific phase or an end-to-end run. Add [working-memory](../skills/working-memory) when the work spans sessions or several steps depend on earlier evidence. Verify which instructions the tool actually loaded. Avoid pasting the same content twice.
 
 When adapting an existing implementation, add [adapt-from-references](../skills/adapt-from-references) alongside the other skills. Keep each folder intact and preserve any existing skills. This workflow pauses for clarification and plan approval before implementation.
