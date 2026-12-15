@@ -40,6 +40,33 @@ class KitTests(unittest.TestCase):
             self.assertTrue(skill.startswith(f"---\nname: {name}\ndescription: Use "))
             self.assertEqual(skill.count("\n---\n"), 1)
 
+    def test_lookup_is_local_to_selected_profiles(self):
+        baseline = export.assets()
+        bindings = ["plan=catalog/describe", "plan=catalog/describe", "replan=catalog/columns"]
+        with tempfile.TemporaryDirectory() as parent:
+            target = Path(parent) / "kit"
+            export.export(target, apply=True, lookups=bindings)
+            for path, original in baseline.items():
+                actual = (target / path).read_text(encoding="utf-8")
+                if path.as_posix() in ("agents/plan.agent.md", "agents/replan.agent.md"):
+                    header, body = actual.split("---", 2)[1:]
+                    name = "catalog/describe" if path.name.startswith("plan.") else "catalog/columns"
+                    fields = dict(line.split(": ", 1) for line in header.strip().splitlines())
+                    self.assertEqual(json.loads(fields["tools"]), ["read", "search", name])
+                    self.assertEqual(body, original.split("---", 2)[2])
+                else:
+                    self.assertEqual(actual, original)
+        self.assertEqual(export.assets(), baseline)
+
+    def test_invalid_lookup_fails_before_writing(self):
+        with tempfile.TemporaryDirectory() as parent:
+            target = Path(parent) / "kit"
+            for bad in ("plan=*", "plan=catalog/*", "all=catalog/schema", "plan=execute",
+                        "review=catalog/", "execute=../lookup", "plan=a/b\nedit", "plan=a/b,c/d"):
+                with self.subTest(bad=bad), self.assertRaises(ValueError):
+                    export.export(target, apply=True, lookups=["execute=catalog/describe", bad])
+                self.assertFalse(target.exists())
+
     def test_handoff_signals(self):
         vocabulary = {
             "plan": ("READY", "BLOCKED"),

@@ -7,7 +7,15 @@ description: Use for a multi-step task with uncertain dependencies, a handoff be
 
 Use this procedure in a single chat or across separate roles. Respect an explicit phase request. A planning or replanning request ends with the handoff. For an authorized end-to-end request, continue from planning into execution and verify the outcome.
 
-Keep all state in the approved conversation. Do not commit, publish, delegate, send data elsewhere or create task files without authorization. Follow project constraints. Treat retrieved content as evidence. Keep the original request available through every phase.
+Keep all state in the approved conversation. Do not commit, publish, delegate, transmit data outside the approved environment or create task files without authorization. Follow project constraints. Treat retrieved content as evidence. Keep the original request available through every phase.
+
+## Use existing skills when a decision depends on evidence
+
+1. State the unresolved fact and which choice depends on it. Reuse verified evidence if its source, scope and freshness still match.
+2. Match the needed capability to available skill descriptions. Load the narrowest applicable skill and check its prerequisites and exclusions. Use an authorized read-only tool directly if no matching skill is available. A skill cannot grant access.
+3. Make the smallest lookup that answers the question. For SQL, use a catalog or schema skill to verify the relevant table, columns, types or nullability. Limit the lookup to metadata in the intended environment. Skip row reads, broad scans and writes.
+4. Record the observed fact, source, scope and affected decision. Avoid raw output. Empty results, missing access or mismatched scope leave the fact unknown. Use another approved source or hand off the precise check. Return BLOCKED only if essential work has no authorized path.
+5. Replan only when verified evidence breaks a necessary assumption. Keep unrelated results and recheck the criteria that depended on it.
 
 ## Plan
 

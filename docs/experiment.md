@@ -1,6 +1,6 @@
 # Is planning worth the extra step?
 
-Choose one acceptance rubric and a fixed executor. Keep inputs, starting state, permissions, tool versions, stopping rules and review policy identical. Run each condition in a fresh workspace and conversation. Compare independently verified outcomes before considering efficiency.
+Choose one acceptance rubric and a fixed executor. Keep inputs, starting state, permissions, tool versions, stopping rules and review policy identical. Keep existing domain skills and lookup access constant. Record any change in the underlying evidence between runs. Run each condition in a fresh workspace and conversation. Compare independently verified outcomes before considering efficiency.
 
 | Run | Planner | Executor | Added skill | Question |
 | --- | --- | --- | --- | --- |

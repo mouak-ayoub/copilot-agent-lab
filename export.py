@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+import re
 import stat
 import sys
 
@@ -30,14 +31,30 @@ def read_asset(relative):
     return path.read_text(encoding="utf-8")
 
 
-def assets():
+def lookup_tools(bindings):
+    """Map each role to explicitly named tools. Permissions are enforced by the host."""
+    tools = {role: [] for role in ROLES}
+    for binding in bindings:
+        role, _, name = binding.partition("=")
+        if role not in ROLES or not re.fullmatch(r"[\w.-]+/[\w.-]+", name, re.ASCII):
+            raise ValueError("Expected ROLE=server/tool with a known role and one exact tool ID.")
+        if any(part in (".", "..") for part in name.split("/")):
+            raise ValueError("Expected a named server and tool.")
+        if name not in tools[role]:
+            tools[role].append(name)
+    return tools
+
+
+def assets(lookups=()):
     result = {}
+    extra = lookup_tools(lookups)
     for role, description in ROLES.items():
         body = read_asset(Path("prompts", f"{role}.md"))
         result[Path("prompts", f"{role}.prompt.md")] = body
         tools = ["read", "search"]
         if role == "execute":
             tools += ["edit", "execute"]
+        tools.extend(extra[role])
         header = (
             f"---\nname: {role.title()}\ndescription: {description}\n"
             f"tools: {json.dumps(tools)}\n---\n\n"
@@ -49,14 +66,14 @@ def assets():
     return result
 
 
-def export(target, apply=False):
+def export(target, apply=False, lookups=()):
     target = Path(target)
     if target.is_symlink() or target.exists() or not target.parent.is_dir():
         raise ValueError("Choose a new folder with an existing parent directory.")
     target = target.resolve()
     if target.is_relative_to(ROOT):
         raise ValueError("Choose a location outside this checkout.")
-    files = assets()
+    files = assets(lookups)
     if apply:
         target.mkdir()
         for relative, content in files.items():
@@ -71,14 +88,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("target", type=Path)
     parser.add_argument("--apply", action="store_true", help="Write the reviewed kit to a new folder")
+    parser.add_argument(
+        "--lookup", action="append", default=[], metavar="ROLE=server/tool",
+        help="Add an approved read-only tool to one profile. Repeat for other roles or tools.",
+    )
     args = parser.parse_args()
     try:
-        paths = export(args.target, args.apply)
+        paths = export(args.target, args.apply, args.lookup)
     except (OSError, ValueError) as error:
         print(f"Stopped: {error}", file=sys.stderr)
         return 1
     for path in paths:
         print(path.as_posix())
+    for binding in args.lookup:
+        print(f"Requested lookup: {binding}")
     print("Created." if args.apply else "Preview only. Repeat with --apply to write.")
     return 0
 

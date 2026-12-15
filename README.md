@@ -20,6 +20,12 @@ For a small, clear change, start with the executor and the request alone. For a 
 | `BLOCKED` | Resolve the named missing input, permission or capability. |
 | `DONE` | Inspect the evidence for each criterion. Optionally [review independently](prompts/review.md). |
 
+## Use skills you already have
+
+When a decision depends on an unknown fact, use a relevant existing skill to check it. For example, an approved SQL catalog skill can confirm a table's columns and types without reading any rows. Keep the decisive observation and its source in the private handoff. If the evidence contradicts the plan, revise the affected steps.
+
+The kit works without a database connection. See [using existing skills and tools](docs/setup.md#use-an-existing-skill) for optional, role-specific setup.
+
 ## What should survive a chat?
 
 Keep the **original request** intact. Keep the **current plan** short. Keep only facts that change the next action in [working memory](templates/state.md). The [memory skill](skills/working-memory/SKILL.md) explains when to refresh, invalidate or discard an entry. Use [a procedure card](templates/procedure.md) only for a technique that has worked repeatedly under known conditions.
