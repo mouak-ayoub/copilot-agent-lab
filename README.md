@@ -1,0 +1,35 @@
+# Plan, Execute, Replan
+
+A small set of prompts and skills for **small language models** working on multi-step tasks. One model can fill every role. You can also use a different model for each stage. The only required interface is a chat.
+
+The planner identifies what could make a strategy fail. The executor checks it and works toward observable results. The replanner changes course when evidence invalidates the plan.
+
+## Start with two chats
+
+1. **Plan.** Paste [the planner prompt](prompts/plan.md) and your original request into a private chat. Add only relevant, permitted context. Keep the short plan.
+2. **Execute.** In a fresh chat paste [the executor prompt](prompts/execute.md), your original request and the plan. Let the executor verify one outcome at a time.
+3. **Replan only if needed.** If the executor returns `REPLAN`, give [the replanner](prompts/replan.md) the request, current plan and failure report. Pass the complete revised plan and verified progress back to the executor.
+
+For a small, clear change, start with the executor and the request alone. For a single continuing chat, use [the workflow skill](skills/plan-execute-replan/SKILL.md) instead of copying separate prompts.
+
+| Signal | What to do next |
+| --- | --- |
+| `READY` | Give the executor the original request and plan. |
+| `CONTINUE` | Resume at the next unchecked step with the latest state. |
+| `REPLAN` | Revisit the one decision contradicted by evidence. |
+| `BLOCKED` | Resolve the named missing input, permission or capability. |
+| `DONE` | Inspect the evidence for each criterion. Optionally [review independently](prompts/review.md). |
+
+## What should survive a chat?
+
+Keep the **original request** intact. Keep the **current plan** short. Keep only facts that change the next action in [working memory](templates/state.md). The [memory skill](skills/working-memory/SKILL.md) explains when to refresh, invalidate or discard an entry. Use [a procedure card](templates/procedure.md) only for a technique that has worked repeatedly under known conditions.
+
+These files are blank forms. Fill them in a private chat or an approved local location **outside this repository**. Never contribute task descriptions, filled plans, memory, code excerpts, logs, usage records or client information. The prompts request no automatic saving or publishing.
+
+## Optional tools
+
+- [Portable setup](docs/setup.md) — paste the text, copy a skill folder or generate agent profiles locally.
+- [Experiment guide](docs/experiment.md) — compare direct execution, planning, a different planner and an added skill.
+- [Research notes](docs/research.md) — evidence for the design and limits of the approach.
+
+The workflow requires no training, weight updates, background service or model API key. The optional exporter uses only the Python standard library.

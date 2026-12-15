@@ -1,0 +1,87 @@
+"""Build a portable Markdown kit. Preview by default. No task input or network access."""
+
+import argparse
+import json
+from pathlib import Path
+import stat
+import sys
+
+
+ROOT = Path(__file__).resolve().parent
+ROLES = {
+    "plan": "Plan a bounded task and produce a short, verifiable handoff.",
+    "execute": "Implement the request and verify each criterion against evidence.",
+    "replan": "Revise a strategy after a contradiction while preserving verified work.",
+    "review": "Check a candidate result independently against the original request.",
+}
+SKILLS = ("plan-execute-replan", "working-memory")
+
+
+def read_asset(relative):
+    path = ROOT
+    for part in relative.parts:
+        path = path / part
+        info = path.lstat()
+        flags = getattr(info, "st_file_attributes", 0)
+        if stat.S_ISLNK(info.st_mode) or flags & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0):
+            raise ValueError(f"Refusing a linked source: {relative}")
+    if not stat.S_ISREG(info.st_mode):
+        raise ValueError(f"Expected a regular file: {relative}")
+    return path.read_text(encoding="utf-8")
+
+
+def assets():
+    result = {}
+    for role, description in ROLES.items():
+        body = read_asset(Path("prompts", f"{role}.md"))
+        result[Path("prompts", f"{role}.prompt.md")] = body
+        tools = ["read", "search"]
+        if role == "execute":
+            tools += ["edit", "execute"]
+        header = (
+            f"---\nname: {role.title()}\ndescription: {description}\n"
+            f"tools: {json.dumps(tools)}\n---\n\n"
+        )
+        result[Path("agents", f"{role}.agent.md")] = header + body
+    for skill in SKILLS:
+        relative = Path("skills", skill, "SKILL.md")
+        result[relative] = read_asset(relative)
+    return result
+
+
+def export(target, apply=False):
+    target = Path(target)
+    if target.is_symlink() or target.exists() or not target.parent.is_dir():
+        raise ValueError("Choose a new folder with an existing parent directory.")
+    target = target.resolve()
+    if target.is_relative_to(ROOT):
+        raise ValueError("Choose a location outside this checkout.")
+    files = assets()
+    if apply:
+        target.mkdir()
+        for relative, content in files.items():
+            dest = target / relative
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            with dest.open("x", encoding="utf-8", newline="\n") as stream:
+                stream.write(content)
+    return list(files)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("target", type=Path)
+    parser.add_argument("--apply", action="store_true", help="Write the reviewed kit to a new folder")
+    args = parser.parse_args()
+    try:
+        paths = export(args.target, args.apply)
+    except (OSError, ValueError) as error:
+        print(f"Stopped: {error}", file=sys.stderr)
+        return 1
+    for path in paths:
+        print(path.as_posix())
+    print("Created." if args.apply else "Preview only. Repeat with --apply to write.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

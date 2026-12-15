@@ -1,0 +1,24 @@
+# Allow only the reusable kit. Keep all filled copies outside this checkout.
+*
+!/.gitattributes
+!/.gitignore
+!/README.md
+!/export.py
+!/test_kit.py
+!/docs/
+!/docs/experiment.md
+!/docs/research.md
+!/docs/setup.md
+!/prompts/
+!/prompts/plan.md
+!/prompts/execute.md
+!/prompts/replan.md
+!/prompts/review.md
+!/skills/
+!/skills/plan-execute-replan/
+!/skills/plan-execute-replan/SKILL.md
+!/skills/working-memory/
+!/skills/working-memory/SKILL.md
+!/templates/
+!/templates/state.md
+!/templates/procedure.md
