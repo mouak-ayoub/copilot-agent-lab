@@ -36,7 +36,7 @@ The kit works without a database connection. See [using existing skills and tool
 
 ## Compare two tables
 
-Use [reconcile-tables](skills/reconcile-tables/SKILL.md) to compare environments, check a migration or investigate a few fields. The agent can generate a notebook from the [worked example](skills/reconcile-tables/references/example.md) and adapt the cells to the actual question.
+Use [reconcile-tables](skills/reconcile-tables/SKILL.md) to investigate differences in tabular data. The agent chooses the comparison method and can generate a notebook for your question. The [worked example](skills/reconcile-tables/references/example.md) shows why the same data can give a perfect match on shared keys and a discrepancy in the overall total.
 
 > Compare the two snapshots for the last complete day. Show type changes first, then missing keys on each side, matches and differences per column, and up to five examples per differing column.
 

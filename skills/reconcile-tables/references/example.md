@@ -93,7 +93,12 @@ Two of five comparable keys match on all three fields (40%). Three have at least
 
 All four differences fit within the sample limit. With a limit of one per column, display the first state difference and the price difference. The totals remain **four differences across three keys**. The column counts (3 + 1 + 0) and key counts (2 + 1 + 1 + 0 + 0) agree.
 
-## How to adapt the example
+## Same inputs, different question
 
-- For two environments with the same schema, align refresh times and match identical names. Check for unexpected type changes before comparing values.
-- For a schema-only request, stop after the first report. For a different unit of comparison, establish an agreed common key and aggregation before comparing results.
+Suppose the request is simply to check total units at site B across all products. Filter each snapshot to site B and sum units independently, including products present on just one side.
+
+| Site | New units | Reference units | New minus reference |
+| --- | ---: | ---: | ---: |
+| B | 8 | 7 | +1 |
+
+The one extra unit belongs to `(B, P3)`. Restricting this check to shared keys would produce 7 on each side and hide the discrepancy. The 100% match for units in section 4 was valid for its narrower population.
