@@ -15,7 +15,8 @@ ROLES = {
     "replan": "Revise a strategy after a contradiction while preserving verified work.",
     "review": "Check a candidate result independently against the original request.",
 }
-SKILLS = ("plan-execute-replan", "working-memory", "adapt-from-references")
+SKILLS = ("plan-execute-replan", "working-memory", "adapt-from-references", "reconcile-tables")
+SKILL_REFERENCES = (Path("skills/reconcile-tables/references/example.md"),)
 
 
 def read_asset(relative):
@@ -63,6 +64,8 @@ def assets(lookups=()):
         result[Path("agents", f"{role}.agent.md")] = header + body
     for skill in SKILLS:
         relative = Path("skills", skill, "SKILL.md")
+        result[relative] = read_asset(relative)
+    for relative in SKILL_REFERENCES:
         result[relative] = read_asset(relative)
     return result
 

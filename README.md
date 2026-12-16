@@ -34,6 +34,14 @@ When a decision depends on an unknown fact, use a relevant existing skill to che
 
 The kit works without a database connection. See [using existing skills and tools](docs/setup.md#use-an-existing-skill) for optional, role-specific setup.
 
+## Compare two tables
+
+Use [reconcile-tables](skills/reconcile-tables/SKILL.md) to compare environments, check a migration or investigate a few fields. The agent can generate a notebook from the [worked example](skills/reconcile-tables/references/example.md) and adapt the cells to the actual question.
+
+> Compare the two snapshots for the last complete day. Show type changes first, then missing keys on each side, matches and differences per column, and up to five examples per differing column.
+
+Keep the whole skill folder together. Supply table names and business rules privately.
+
 ## What should survive a chat?
 
 Keep the **original request** intact. Keep the **current plan** short. Keep only facts that change the next action in [working memory](templates/state.md). The [memory skill](skills/working-memory/SKILL.md) explains when to refresh, invalidate or discard an entry. Use [a procedure card](templates/procedure.md) only for a technique that has worked repeatedly under known conditions.

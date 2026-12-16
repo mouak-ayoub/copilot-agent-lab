@@ -23,6 +23,8 @@ Copy [plan-execute-replan](../skills/plan-execute-replan) intact into an approve
 
 When adapting an existing implementation, add [adapt-from-references](../skills/adapt-from-references) alongside the other skills. Keep each folder intact and preserve any existing skills. This workflow pauses for clarification and plan approval before implementation.
 
+For table comparisons, copy [reconcile-tables](../skills/reconcile-tables) with its [worked example](../skills/reconcile-tables/references/example.md). In a text-only interface, give the agent the skill instructions and attach the example when requesting a notebook. The agent writes the notebook for your task. Keep configured copies and results in your private environment.
+
 ## Use an existing skill
 
 Leave specialized skills installed in their approved environment. The workflow chooses a skill by the question it can answer. A skill supplies the procedure. Its underlying tool and access permissions must already be available to the active role.
@@ -50,7 +52,7 @@ The exporter produces three portable folders.
 
 - `agents/` contains four `.agent.md` profiles for tools supporting Markdown profiles with YAML metadata.
 - `prompts/` contains the four role prompts plus `adapt.prompt.md` for one interactive conversation.
-- `skills/` contains the three self-contained skills.
+- `skills/` contains four skills, including the table reconciliation example.
 
 Copy only the desired folders into the locations your tool supports. Check effective permissions before starting. The profiles request reading and searching for planning, replanning and review. Execution also requests editing and local commands. Tool names and enforcement vary. Keep approvals enabled and remove unnecessary permissions.
 

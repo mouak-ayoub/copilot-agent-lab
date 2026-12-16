@@ -21,8 +21,20 @@ class KitTests(unittest.TestCase):
             "skills/plan-execute-replan/SKILL.md",
             "skills/working-memory/SKILL.md",
             "skills/adapt-from-references/SKILL.md",
+            "skills/reconcile-tables/SKILL.md",
+            "skills/reconcile-tables/references/example.md",
         })
         self.assertEqual(names, expected)
+
+    def test_reconciliation_example_travels_with_the_skill(self):
+        skill = Path("skills/reconcile-tables")
+        with tempfile.TemporaryDirectory() as parent:
+            target = Path(parent) / "kit"
+            export.export(target, apply=True)
+            entry = (target / skill / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn("](references/example.md)", entry)
+            example = skill / "references/example.md"
+            self.assertEqual((target / example).read_bytes(), export.read_asset(example).encode("utf-8"))
 
     def test_interactive_prompt_and_skill_export_without_private_brief(self):
         files = export.assets(["plan=catalog/describe"])
@@ -120,7 +132,7 @@ class KitTests(unittest.TestCase):
         docs = [export.ROOT / "README.md"]
         docs.extend(export.ROOT.glob("docs/*.md"))
         docs.extend(export.ROOT.glob("prompts/*.md"))
-        docs.extend(export.ROOT.glob("skills/*/SKILL.md"))
+        docs.extend(export.ROOT.glob("skills/**/*.md"))
         for path in docs:
             content = path.read_text(encoding="utf-8")
             self.assertEqual(content.count("```") % 2, 0, path)
